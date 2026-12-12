@@ -353,6 +353,8 @@ export default function EpsgCrsFinder() {
           coordinates.
         </p>
 
+        </p>
+
         <section className="mt-12 max-w-4xl border-t border-gray-200 pt-10 text-gray-700">
           <h2 className="text-2xl font-bold text-gray-950">How to use the EPSG / CRS Finder</h2>
           <p className="mt-4 leading-7">Search this focused reference by EPSG code, coordinate system name, datum or area. Select a result to review its coordinate type, units, datum, projection and stated area of use. Copy the EPSG code or PROJ definition for reference in a GIS workflow.</p>
@@ -363,7 +365,6 @@ export default function EpsgCrsFinder() {
           <h2 className="mt-10 text-2xl font-bold text-gray-950">Frequently asked questions</h2>
           <div className="mt-5 divide-y divide-gray-200 border-y border-gray-200"><div className="py-5"><h3 className="font-semibold text-gray-950">Why can’t I find an EPSG code?</h3><p className="mt-2 leading-7">The local list is intentionally limited to common examples for East Africa. Search the official EPSG record or your GIS software for codes outside this curated set.</p></div><div className="py-5"><h3 className="font-semibold text-gray-950">Can I choose a CRS from the map location alone?</h3><p className="mt-2 leading-7">Location helps narrow the choices, but the source datum, zone, units and survey metadata also matter. Verify all of them before conversion or precise measurement.</p></div></div>
         </section>
-        </p>
       </div>
     </main>
   );
