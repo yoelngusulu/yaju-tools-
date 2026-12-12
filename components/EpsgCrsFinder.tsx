@@ -353,8 +353,6 @@ export default function EpsgCrsFinder() {
           coordinates.
         </p>
 
-        </p>
-
         <section className="mt-12 max-w-4xl border-t border-gray-200 pt-10 text-gray-700">
           <h2 className="text-2xl font-bold text-gray-950">How to use the EPSG / CRS Finder</h2>
           <p className="mt-4 leading-7">Search this focused reference by EPSG code, coordinate system name, datum or area. Select a result to review its coordinate type, units, datum, projection and stated area of use. Copy the EPSG code or PROJ definition for reference in a GIS workflow.</p>
