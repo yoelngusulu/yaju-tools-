@@ -15,6 +15,55 @@ export type LearningArticle = {
 
 export const learningArticles: LearningArticle[] = [
   {
+    slug: "how-to-convert-arc-1960-utm-to-wgs-84-in-tanzania",
+    title: "How to convert Arc 1960 UTM to WGS 84 in Tanzania",
+    category: "GIS & Mapping",
+    summary: "Convert Arc 1960 UTM Zone 36S or 37S coordinates to WGS 84 latitude and longitude, with a worked example, bulk file steps and accuracy limits.",
+    readTime: "4 min read",
+    toolHref: "/tools/coordinates-converter",
+    toolLabel: "Open the Coordinate Converter",
+    sections: [
+      {
+        heading: "What you need before converting",
+        paragraphs: [
+          "You need the easting and northing in metres, the UTM zone, the hemisphere and confirmation that the source datum really is Arc 1960. Check the map margin, survey report or GIS layer metadata: the numbers alone do not identify the datum.",
+          "Most of Tanzania falls in UTM zones 36 and 37 South, and the far west falls in zone 35 South. The EPSG codes for Arc 1960 / UTM are 21035 (35S), 21036 (36S) and 21037 (37S)."
+        ]
+      },
+      {
+        heading: "Steps in the YAJU converter",
+        paragraphs: ["Open the converter, choose the UTM input mode and then:"],
+        bullets: [
+          "Set the source CRS to Arc 1960 / UTM.",
+          "Enter the zone (for example 37) and hemisphere S.",
+          "Enter the easting and northing, then convert. The latitude and longitude returned are in WGS 84."
+        ]
+      },
+      {
+        heading: "Worked example: Arc 1960 / UTM Zone 37S",
+        paragraphs: [
+          "Input: easting 525000 m, northing 9250000 m, zone 37S, datum Arc 1960. This is an illustrative point, not a survey control point.",
+          "Result in WGS 84: latitude -6.787845, longitude 39.227112. The same position in WGS 84 / UTM Zone 37S is about easting 525096 m, northing 9249698 m.",
+          "If you wrongly treat the original numbers as WGS 84, the point is out by about 317 m."
+        ]
+      },
+      {
+        heading: "Bulk conversion for Zone 36S and 37S",
+        paragraphs: [
+          "For many points, use the CSV/Excel bulk mode with a UTM file. Include columns such as ID, Easting, Northing, Zone and Hemisphere. A zone column lets one file hold both Zone 36S and Zone 37S points. Set the source CRS to Arc 1960 / UTM, review rows marked as errors and plot a few results on the map before using the export."
+        ]
+      },
+      {
+        heading: "Transformation used and accuracy",
+        paragraphs: [
+          "YAJU applies a three-parameter shift from Arc 1960 to WGS 84 of dX = -160 m, dY = -6 m, dZ = -302 m, using the Clarke 1880 ellipsoid. These are the values of EPSG:1122, Arc 1960 to WGS 84 (1), for Kenya and Tanzania, whose stated accuracy is 35 m.",
+          "EPSG also lists a Tanzania-only transformation, EPSG:1285 (dX = -175 m, dY = -23 m, dZ = -303 m), with a stated accuracy of 15 m. YAJU does not apply it by default. At the example point the two differ by about 5 m, and the difference varies by location.",
+          "This is suitable for mapping and reconnaissance. For cadastral, engineering or setting-out work, use local control points and the transformation approved for your project."
+        ]
+      }
+    ]
+  },
+  {
     slug: "coordinate-systems-and-coordinate-conversion",
     title: "Coordinate Systems and Coordinate Conversion: A Practical GIS Guide",
     category: "GIS & Mapping",
