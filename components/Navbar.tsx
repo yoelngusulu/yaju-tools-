@@ -56,6 +56,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const initialTheme = getInitialTheme();
+    // The stored theme exists only in the browser, so it is read after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initialTheme);
     applyTheme(initialTheme);
   }, []);
