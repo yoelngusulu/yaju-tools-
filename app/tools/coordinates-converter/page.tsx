@@ -4,6 +4,7 @@ import Link from "next/link";
 import ToolLearningContent from "@/components/ToolLearningContent";
 import { ArrowLeft } from "lucide-react";
 import proj4 from "proj4";
+import { addNorthArrowAndScale } from "@/lib/geo/mapControls";
 import MyLocationButton from "@/components/MyLocationButton";
 import {
   useEffect,
@@ -1202,6 +1203,7 @@ function MapPreview({
           }
         ).addTo(map);
 
+        addNorthArrowAndScale(L, map);
         markerLayerRef.current =
           L.layerGroup().addTo(map);
         mapRef.current = map;

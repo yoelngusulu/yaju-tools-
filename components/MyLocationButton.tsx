@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LocateFixed } from "lucide-react";
+import { accuracyMessage, getBestPosition } from "@/lib/geo/bestPosition";
 
 type Props = {
   onLocation: (latitude: number, longitude: number) => void;
@@ -22,22 +23,19 @@ export default function MyLocationButton({ onLocation, label = "My location" }: 
       return;
     }
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setLocating(false);
+    getBestPosition()
+      .then((coords) => {
         onLocation(Number(coords.latitude.toFixed(6)), Number(coords.longitude.toFixed(6)));
-        setNote(`Added your location (WGS 84). Accuracy: about ${Math.round(coords.accuracy)} m.`);
-      },
-      (failure) => {
-        setLocating(false);
+        setNote(`Added your location (WGS 84). ${accuracyMessage(coords.accuracy)}`);
+      })
+      .catch((failure?: GeolocationPositionError) => {
         setError(
-          failure.code === failure.PERMISSION_DENIED
+          failure?.code === 1
             ? "Location permission was denied. Allow it in your browser settings."
             : "Your location could not be determined. Please try again.",
         );
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
-    );
+      })
+      .finally(() => setLocating(false));
   };
 
   return (

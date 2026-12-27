@@ -6,6 +6,8 @@ import {
   calculateSphericalPolygonAreaM2,
   type GeographicPoint,
 } from "@/features/hydrology/domain/geometry";
+import { accuracyMessage, getBestPosition } from "@/lib/geo/bestPosition";
+import { addNorthArrowAndScale } from "@/lib/geo/mapControls";
 
 type InteractionMode = "site" | "catchment" | null;
 
@@ -76,6 +78,7 @@ export default function WaterStorageMapPreview({
             '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
         }).addTo(map);
 
+        addNorthArrowAndScale(L, map);
         const layers = L.layerGroup().addTo(map);
         map.on("click", (event) => {
           const point = {
@@ -195,7 +198,7 @@ export default function WaterStorageMapPreview({
     setMapError(null);
   };
 
-  // Reads the position once (WGS 84). No tracking and no elevation.
+  // Takes the best reading over a few seconds (WGS 84). No elevation.
   const useMyLocation = () => {
     setMapError(null);
     setLocationNote(null);
@@ -207,27 +210,24 @@ export default function WaterStorageMapPreview({
     }
     const siteAtRequest = siteRef.current;
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setLocating(false);
+    getBestPosition()
+      .then((coords) => {
         // Keep a site the user chose while the location was still loading.
         if (siteRef.current !== siteAtRequest) return;
         const latitude = Number(coords.latitude.toFixed(6));
         const longitude = Number(coords.longitude.toFixed(6));
         siteSelectRef.current({ latitude, longitude });
-        mapRef.current?.setView([latitude, longitude], 17);
-        setLocationNote(`Location accuracy: about ${Math.round(coords.accuracy)} m. If the marker is off, use “Select site” to correct it.`);
-      },
-      (error) => {
-        setLocating(false);
+        mapRef.current?.setView([latitude, longitude], coords.accuracy > 200 ? 15 : 18);
+        setLocationNote(`${accuracyMessage(coords.accuracy)} If the marker is off, use “Select site” to correct it.`);
+      })
+      .catch((failure?: GeolocationPositionError) => {
         setMapError(
-          error.code === error.PERMISSION_DENIED
+          failure?.code === 1
             ? "Location permission was denied. Allow it in your browser settings, or select the site on the map."
             : "Your location could not be determined. Try again, or select the site on the map.",
         );
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
-    );
+      })
+      .finally(() => setLocating(false));
   };
 
   return (

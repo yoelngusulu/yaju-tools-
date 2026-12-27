@@ -3,6 +3,7 @@
 import Link from "next/link";
 import ToolLearningContent from "@/components/ToolLearningContent";
 import proj4 from "proj4";
+import { addNorthArrowAndScale } from "@/lib/geo/mapControls";
 import MyLocationButton from "@/components/MyLocationButton";
 import type {
   LayerGroup,
@@ -1456,6 +1457,8 @@ function MapPreview({
           mapRef.current = L.map(containerRef.current, {
             scrollWheelZoom: false,
           }).setView([-6.7924, 39.2083], 6);
+
+          addNorthArrowAndScale(L, mapRef.current);
 
           L.tileLayer(
             "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
