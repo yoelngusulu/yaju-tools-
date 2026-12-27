@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Crosshair, MapPinned, PencilRuler, RotateCcw, Trash2 } from "lucide-react";
+import { Check, Crosshair, LocateFixed, MapPinned, PencilRuler, RotateCcw, Trash2 } from "lucide-react";
 import {
   calculateSphericalPolygonAreaM2,
   type GeographicPoint,
@@ -38,6 +38,13 @@ export default function WaterStorageMapPreview({
   const [interactionMode, setInteractionMode] = useState<InteractionMode>(null);
   const [draftPoints, setDraftPoints] = useState<GeographicPoint[]>([]);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locationNote, setLocationNote] = useState<string | null>(null);
+  const siteRef = useRef(site);
+
+  useEffect(() => {
+    siteRef.current = site;
+  }, [site]);
 
   useEffect(() => {
     siteSelectRef.current = onSiteSelect;
@@ -188,6 +195,41 @@ export default function WaterStorageMapPreview({
     setMapError(null);
   };
 
+  // Reads the position once (WGS 84). No tracking and no elevation.
+  const useMyLocation = () => {
+    setMapError(null);
+    setLocationNote(null);
+    setDraftPoints([]);
+    setMode(null);
+    if (!navigator.geolocation) {
+      setMapError("This browser cannot provide your location. Select the site on the map instead.");
+      return;
+    }
+    const siteAtRequest = siteRef.current;
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLocating(false);
+        // Keep a site the user chose while the location was still loading.
+        if (siteRef.current !== siteAtRequest) return;
+        const latitude = Number(coords.latitude.toFixed(6));
+        const longitude = Number(coords.longitude.toFixed(6));
+        siteSelectRef.current({ latitude, longitude });
+        mapRef.current?.setView([latitude, longitude], 17);
+        setLocationNote(`Location accuracy: about ${Math.round(coords.accuracy)} m. If the marker is off, use “Select site” to correct it.`);
+      },
+      (error) => {
+        setLocating(false);
+        setMapError(
+          error.code === error.PERMISSION_DENIED
+            ? "Location permission was denied. Allow it in your browser settings, or select the site on the map."
+            : "Your location could not be determined. Try again, or select the site on the map.",
+        );
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+    );
+  };
+
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-4">
@@ -223,10 +265,19 @@ export default function WaterStorageMapPreview({
           <Crosshair size={16} />
           Select site
         </button>
+        <button
+          type="button"
+          onClick={useMyLocation}
+          disabled={locating}
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-blue-400 disabled:cursor-wait disabled:opacity-60"
+        >
+          <LocateFixed size={16} />
+          {locating ? "Finding location…" : "My location"}
+        </button>
         {site && (
           <button
             type="button"
-            onClick={() => { onSiteClear(); setMode(null); setMapError(null); }}
+            onClick={() => { onSiteClear(); setMode(null); setMapError(null); setLocationNote(null); }}
             className="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-white px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50"
           >
             <Trash2 size={15} />
@@ -285,6 +336,7 @@ export default function WaterStorageMapPreview({
         {mapError && <p role="alert" className="rounded-lg bg-rose-50 p-2 text-rose-700">{mapError}</p>}
         {interactionMode === "site" && <p>Click once at the project site. Rainfall data will be requested for that location.</p>}
         {interactionMode === "catchment" && <p>Click each catchment boundary corner in sequence. Once three or more points are added, the preview joins the last point back to the first to close the polygon. Select “Close polygon and calculate area” to confirm it.</p>}
+        {locationNote && site && <p role="status">{locationNote}</p>}
         {site ? (
           <p className="font-medium text-slate-700">Selected site: {site.latitude.toFixed(5)}°, {site.longitude.toFixed(5)}°</p>
         ) : (
