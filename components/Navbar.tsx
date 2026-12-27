@@ -48,6 +48,7 @@ function YajuWordmark() {
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isToolsOpen, setIsToolsOpen] = useState(false);
+  const [isResourcesOpen, setIsResourcesOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
   const [theme, setTheme] = useState<Theme>("light");
@@ -82,6 +83,7 @@ export default function Navbar() {
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
     setIsToolsOpen(false);
+    setIsResourcesOpen(false);
   };
 
   const toggleTheme = () => {
@@ -124,9 +126,20 @@ export default function Navbar() {
               {toolLinks.map((tool) => { const Icon = tool.icon; return <Link key={tool.href} href={tool.href} className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"><Icon size={18} /><span>{tool.label}</span></Link>; })}
             </div>
           </div>
+          <div className="group relative">
+            <button type="button" className="flex items-center gap-1 transition-colors hover:text-blue-600 dark:hover:text-blue-400">Resources<ChevronDown size={17} className="transition-transform group-hover:rotate-180" /></button>
+            <div className="invisible absolute left-1/2 top-full z-50 mt-3 w-64 -translate-x-1/2 rounded-2xl border border-gray-200 bg-white p-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:opacity-100 dark:border-slate-700 dark:bg-slate-900">
+              {[
+                { href: "/learn", label: "Knowledge Hub" },
+                { href: "/learn/examples", label: "Practical Examples" },
+                { href: "/faq", label: "FAQ Centre" },
+                { href: "/whats-new", label: "What's New" },
+                { href: "/feedback", label: "Send Feedback" },
+              ].map((item) => <Link key={item.href} href={item.href} className="block rounded-xl px-4 py-3 text-gray-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-blue-950/40 dark:hover:text-blue-400">{item.label}</Link>)}
+            </div>
+          </div>
           <Link href="/pricing" className="transition-colors hover:text-blue-600 dark:hover:text-blue-400">Pricing</Link>
           <Link href="/about" className="transition-colors hover:text-blue-600 dark:hover:text-blue-400">About</Link>
-          <Link href="/partners" className="transition-colors hover:text-blue-600 dark:hover:text-blue-400">Become a Partner</Link>
         </div>
 
         <div className="hidden min-w-[238px] items-center justify-end gap-3 lg:flex">
@@ -151,9 +164,20 @@ export default function Navbar() {
         <div><button type="button" onClick={() => setIsToolsOpen((current) => !current)} className="flex w-full items-center justify-between rounded-xl px-4 py-3 font-medium text-gray-700 dark:text-slate-200">Tools<ChevronDown size={18} className={`transition-transform ${isToolsOpen ? "rotate-180" : ""}`} /></button>
           {isToolsOpen && <div className="ml-4 mt-1 space-y-1 border-l-2 border-blue-100 pl-3 dark:border-slate-700">{toolLinks.map((tool) => { const Icon = tool.icon; return <Link key={tool.href} href={tool.href} onClick={closeMobileMenu} className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-600 dark:text-slate-300"><Icon size={18} /><span>{tool.label}</span></Link>; })}</div>}
         </div>
+        <div>
+          <button type="button" onClick={() => setIsResourcesOpen((current) => !current)} className="flex w-full items-center justify-between rounded-xl px-4 py-3 font-medium text-gray-700 dark:text-slate-200" aria-expanded={isResourcesOpen}>Resources<ChevronDown size={18} className={`transition-transform ${isResourcesOpen ? "rotate-180" : ""}`} /></button>
+          {isResourcesOpen && <div className="ml-4 mt-1 space-y-1 border-l-2 border-blue-100 pl-3 dark:border-slate-700">
+            {[
+              { href: "/learn", label: "Knowledge Hub" },
+              { href: "/learn/examples", label: "Practical Examples" },
+              { href: "/faq", label: "FAQ Centre" },
+              { href: "/whats-new", label: "What's New" },
+              { href: "/feedback", label: "Send Feedback" },
+            ].map((item) => <Link key={item.href} href={item.href} onClick={closeMobileMenu} className="block rounded-xl px-4 py-3 text-gray-600 dark:text-slate-300">{item.label}</Link>)}
+          </div>}
+        </div>
         <Link href="/pricing" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-medium text-gray-700 dark:text-slate-200">Pricing</Link>
         <Link href="/about" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-medium text-gray-700 dark:text-slate-200">About</Link>
-        <Link href="/partners" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 font-medium text-gray-700 dark:text-slate-200">Become a Partner</Link>
         {!isAuthLoading && <div className="mt-4 grid grid-cols-2 gap-3 border-t border-gray-200 pt-5 dark:border-slate-700">{user ? <><Link href="/dashboard" onClick={closeMobileMenu} className="rounded-xl border border-blue-600 px-4 py-3 text-center font-semibold text-blue-600">Dashboard</Link><a href="/logout" className="rounded-xl bg-red-600 px-4 py-3 text-center font-semibold text-white">Logout</a></> : <><Link href="/login" onClick={closeMobileMenu} className="rounded-xl border border-blue-600 px-4 py-3 text-center font-semibold text-blue-600">Login</Link><Link href="/register" onClick={closeMobileMenu} className="rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white">Sign Up</Link></>}</div>}
       </div></div>}
     </nav>

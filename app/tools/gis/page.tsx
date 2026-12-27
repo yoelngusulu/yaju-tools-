@@ -1,4 +1,4 @@
-import { Database, Droplets, MapPinned, Ruler } from "lucide-react";
+import { Database, Droplets, MapPinned, Ruler, Scale } from "lucide-react";
 
 import ToolHubPage from "@/components/ToolHubPage";
 
@@ -31,6 +31,15 @@ const fieldTools = [
     status: "available" as const,
   },
   {
+    title: "AHP Criteria Weighting",
+    description:
+      "Calculate relative GIS criterion weights using Saaty pairwise comparisons and consistency analysis.",
+    href: "/tools/gis/ahp-calculator",
+    icon: Scale,
+    badge: "New",
+    status: "available" as const,
+  },
+  {
     title: "Water Storage & Tank Sizing",
     description:
       "Estimate storage for rainwater harvesting, borehole and pumping systems, irrigation demand and physical tank dimensions.",
@@ -45,6 +54,7 @@ export const metadata = {
   title: "Free GIS Tools: CRS/EPSG Finder & Field Tools",
   description:
     "YAJU Field Tools for coordinate conversion, distance and area measurement, water storage and tank sizing, irrigation storage and bearing calculations.",
+  alternates: { canonical: "/tools/gis" },
 };
 
 export default function GISToolsPage() {
