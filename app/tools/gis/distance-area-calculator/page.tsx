@@ -3,6 +3,7 @@
 import Link from "next/link";
 import ToolLearningContent from "@/components/ToolLearningContent";
 import proj4 from "proj4";
+import MyLocationButton from "@/components/MyLocationButton";
 import type {
   LayerGroup,
   Map as LeafletMap,
@@ -2079,6 +2080,21 @@ export default function DistanceAreaCalculatorPage() {
                   className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-mono text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </label>
+
+              <MyLocationButton
+                label="Add my location"
+                onLocation={(latitude, longitude) => {
+                  const line = `${latitude}, ${longitude}`;
+                  if (inputFormat === "decimal") {
+                    setCoordinateText((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
+                  } else if (!coordinateText.trim()) {
+                    setInputFormat("decimal");
+                    setCoordinateText(line);
+                  } else {
+                    window.alert("Switch the input type to Decimal, or clear the coordinates, then try again.");
+                  }
+                }}
+              />
 
               <div className="flex flex-wrap gap-3">
                 <button
