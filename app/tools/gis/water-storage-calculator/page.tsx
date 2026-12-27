@@ -12,6 +12,9 @@ import { cubicMetresToLitres } from "@/features/hydrology/domain/units";
 import { parseFiniteInput } from "@/features/hydrology/domain/validation";
 import { parseSiteCoordinates, type GeographicPoint } from "@/features/hydrology/domain/geometry";
 import WaterStorageMapPreview from "@/components/WaterStorageMapPreview";
+import DailyRainwaterSimulation from "@/components/DailyRainwaterSimulation";
+import RainfallUploadPanel from "@/components/RainfallUploadPanel";
+import type { UploadedRainfallAnalysis } from "@/features/hydrology/domain/rainfall-upload";
 
 type Mode = "rainwater" | "pump" | "irrigation" | "dimensions";
 type ResultRow = { id: string; label: string; value: string };
@@ -105,6 +108,8 @@ export default function WaterStorageCalculatorPage() {
   const [rainfall, setRainfall] = useState("");
   const [rainfallMode, setRainfallMode] = useState<"automatic" | "manual">("automatic");
   const [rainfallData, setRainfallData] = useState<RainfallData | null>(null);
+  const [uploadedRainfallAnalysis, setUploadedRainfallAnalysis] = useState<UploadedRainfallAnalysis | null>(null);
+  const [uploadedRainfallFile, setUploadedRainfallFile] = useState<string | null>(null);
   const [rainfallLoading, setRainfallLoading] = useState(false);
   const [rainfallError, setRainfallError] = useState<string | null>(null);
   const [rainfallRequestVersion, setRainfallRequestVersion] = useState(0);
@@ -211,6 +216,11 @@ export default function WaterStorageCalculatorPage() {
             message: "Select a site on the map to retrieve rainfall, or enter annual rainfall manually.",
           };
         }
+        if (!dryDays.trim()) {
+          return {
+            message: "Enter a verified design dry period (days) to calculate recommended storage. The uploaded record does not contain enough valid years for an automatic CDD estimate; no value has been assumed.",
+          };
+        }
         const result = calculateAnnualRainwaterSizing({
           rainfallMm: value(rainfall, "Annual rainfall"),
           catchmentAreaM2: value(catchmentArea, "Catchment area"),
@@ -264,7 +274,7 @@ export default function WaterStorageCalculatorPage() {
             ],
             note: result.usesRatedDischargeEstimate
               ? "Production uses pump-rated discharge as an estimate because actual operating discharge was not entered. Sustainable borehole yield remains a separate limiting input."
-              : "Production is limited by measured sustainable borehole yield, pump rating, and entered actual operating discharge.",
+              : "Production is limited by measured sustainable borehole yield, pump rating, and entered actual operating discharge. This estimates daily supply and reserve volume only; it does not select a pump or calculate total dynamic head, drawdown, motor power, or a pump duty point.",
           }),
         };
       }
@@ -289,7 +299,7 @@ export default function WaterStorageCalculatorPage() {
               { id: "gross-irrigation", label: "Gross irrigation depth", value: `${fmt(result.grossIrrigationMmPerDay)} mm/day` },
               { id: "gross-demand", label: "Gross water demand", value: `${fmt(result.grossDemandM3PerDay)} m³/day` },
             ],
-            note: "ETo and effective rainfall are manual inputs. Irrigation climate-data integration is not included in this update.",
+            note: "Uses the FAO-56 single crop-coefficient relationship ETc = ETo × Kc, then subtracts entered effective rainfall and divides by field application efficiency. ETo and effective rainfall are manual inputs; soil-water depletion, leaching requirement, conveyance losses outside the entered efficiency, and irrigation scheduling are not modelled.",
           }),
         };
       }
@@ -362,6 +372,8 @@ export default function WaterStorageCalculatorPage() {
 
   const selectSite = (point: GeographicPoint) => {
     setRainfallLoading(false);
+    setUploadedRainfallAnalysis(null);
+    setUploadedRainfallFile(null);
     setSite(point);
     setCoordinateX(String(point.longitude));
     setCoordinateY(String(point.latitude));
@@ -385,6 +397,24 @@ export default function WaterStorageCalculatorPage() {
     }
   };
 
+  const clearSelectedSite = () => {
+    setRainfallRequestVersion((version) => version + 1);
+    setSite(null);
+    setCoordinateX("");
+    setCoordinateY("");
+    setCoordinateZ("");
+    setCoordinateError(null);
+    setRainfall("");
+    setRainfallData(null);
+    setRainfallLoading(false);
+    setRainfallError(null);
+    setDryDays("");
+    setDryPeriodMode("automatic");
+    setDryPeriodError(null);
+    setUploadedRainfallAnalysis(null);
+    setUploadedRainfallFile(null);
+    setRainfallMode("automatic");
+  };
   const requestRainfallForSelectedSite = () => {
     if (!site || rainfallLoading) return;
     setRainfallError(null);
@@ -500,7 +530,7 @@ export default function WaterStorageCalculatorPage() {
                     {field("Runoff coefficient", runoff, setRunoff, "0–1", {
                       min: "0",
                       max: "1",
-                      hint: "Represents the share of rainfall converted to catchment runoff. Adjust for catchment surface type and condition.",
+                      hint: "The prefilled 0.85 is an editable planning assumption, not a universal roof coefficient. Tanzania Ministry of Water (2020) gives 0.8–0.95 for metal roofs and 0.6–0.9 for tiled roofs; choose a value for the actual material and condition, or use measured data where available.",
                     })}
                     {field("Collection efficiency", collectionEfficiency, setCollectionEfficiency, "%", {
                       min: "0.01",
@@ -664,6 +694,23 @@ export default function WaterStorageCalculatorPage() {
                           </div>
                         ))}
                       </div>
+                      <div className="mt-3 rounded-lg border border-blue-100 bg-white p-3">
+                        <p className="mb-2 text-xs font-bold text-slate-800">Monthly rainfall distribution</p>
+                        <div className="grid grid-cols-6 items-end gap-2 sm:grid-cols-12">
+                          {rainfallData.monthlyRainfall.map((month) => {
+                            const maxRainfall = Math.max(1, ...rainfallData.monthlyRainfall.map((item) => item.rainfallMm));
+                            return (
+                              <div key={month.monthNumber} className="min-w-0 text-center">
+                                <div className="flex h-24 items-end justify-center rounded bg-slate-50">
+                                  <div title={`${month.rainfallMm.toFixed(1)} mm/month`} className="w-full rounded-t bg-blue-600" style={{ height: `${Math.max(3, month.rainfallMm / maxRainfall * 100)}%` }} />
+                                </div>
+                                <span className="mt-1 block text-[10px] text-slate-500">{month.month}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                        <p className="mt-2 text-[10px] text-slate-500">Mean monthly climate rainfall totals (mm/month), aggregated from daily records.</p>
+                      </div>
                       {rainfallMode === "manual" && (
                         <p className="mt-2 text-slate-600">NASA POWER values remain visible as a reference; your manually entered annual rainfall is used.</p>
                       )}
@@ -673,6 +720,37 @@ export default function WaterStorageCalculatorPage() {
                     </>
                   )}
                 </div>
+              )}
+              {mode === "rainwater" && <RainfallUploadPanel onApply={(analysis, fileName) => {
+                setRainfallData(null);
+                setRainfallError(null);
+                setUploadedRainfallAnalysis(analysis);
+                setUploadedRainfallFile(fileName);
+                setRainfall(String(Math.round(analysis.annualRainfallMm * 10) / 10));
+                setRainfallMode("manual");
+                if (analysis.dryPeriod.status === "ready" && analysis.dryPeriod.valueDays !== null) {
+                  setDryDays(String(analysis.dryPeriod.valueDays));
+                  setDryPeriodMode("automatic");
+                  setDryPeriodError(null);
+                } else {
+                  setDryDays("");
+                  setDryPeriodMode("manual");
+                  setDryPeriodError(analysis.dryPeriod.message ?? "Insufficient daily rainfall coverage for a design dry period.");
+                }
+              }} />}
+              {mode === "rainwater" && uploadedRainfallAnalysis && (
+                <p className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                  <strong>Uploaded rainfall dataset active:</strong> {uploadedRainfallFile}. Uploaded annual rainfall and daily CDD analysis are used in the storage calculation.
+                </p>
+              )}
+              {mode === "rainwater" && uploadedRainfallAnalysis && (
+                <DailyRainwaterSimulation
+                  records={uploadedRainfallAnalysis.records}
+                  catchmentAreaM2={Number(catchmentArea)}
+                  runoffCoefficient={Number(runoff)}
+                  collectionEfficiency={Number(collectionEfficiency) / 100}
+                  dailyDemandM3={(Number(people) * Number(demand)) / 1000}
+                />
               )}
             </div>
 
@@ -720,6 +798,7 @@ export default function WaterStorageCalculatorPage() {
               catchmentPolygon={catchmentPolygon}
               catchmentAreaM2={catchmentAreaSource === "map" ? Number(catchmentArea) : null}
               onSiteSelect={selectSite}
+              onSiteClear={clearSelectedSite}
               onCatchmentComplete={(areaM2, points) => {
                 setCatchmentPolygon(points);
                 setCatchmentArea(String(Number(areaM2.toFixed(1))));

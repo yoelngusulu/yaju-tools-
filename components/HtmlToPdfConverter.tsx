@@ -374,6 +374,15 @@ export default function HtmlToPdfConverter() {
             </section>
           </>
         )}
+        <section className="mx-auto mt-12 max-w-4xl border-t border-gray-200 pt-10 text-gray-700">
+          <h2 className="text-2xl font-bold text-gray-950">How to save an HTML report as PDF</h2>
+          <p className="mt-4 leading-7">This tool opens an HTML or HTM report in a preview and uses your browser’s print dialog to create a PDF. It is useful for reports such as HEC-HMS output that you want to keep or share as a paginated document.</p>
+          <ol className="mt-5 list-decimal space-y-2 pl-5 leading-7"><li>Select an HTML or HTM report up to 15 MB.</li><li>Review the preview, then choose A4 or Letter and portrait or landscape to suit the report.</li><li>Select “Print / Save as PDF”; in the browser print dialog, choose “Save as PDF” and save the file.</li></ol>
+          <h2 className="mt-10 text-xl font-bold text-gray-950">Check the preview before saving</h2>
+          <p className="mt-3 leading-7">The source report may refer to images, stylesheets or other files stored beside it. Those assets may not appear when only the HTML file is selected. If the preview is missing content, export a self-contained HTML report. Scripts and embedded frames are removed from the preview for safety.</p>
+          <h2 className="mt-10 text-2xl font-bold text-gray-950">Frequently asked questions</h2>
+          <div className="mt-5 divide-y divide-gray-200 border-y border-gray-200"><div className="py-5"><h3 className="font-semibold text-gray-950">Does this directly download a PDF?</h3><p className="mt-2 leading-7">It opens your browser’s print dialog. Choose “Save as PDF” there to create the file; available options can differ by browser and operating system.</p></div><div className="py-5"><h3 className="font-semibold text-gray-950">Why are some images or styles missing?</h3><p className="mt-2 leading-7">The HTML may use separate local files or external resources. The tool previews the selected HTML file, so check the preview and use a self-contained report when linked assets are unavailable.</p></div></div>
+        </section>
       </div>
     </main>
   );

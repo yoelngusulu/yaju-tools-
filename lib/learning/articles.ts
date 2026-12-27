@@ -187,10 +187,42 @@ export const learningArticles: LearningArticle[] = [
         ]
       },
       {
+        heading: "Prepare and analyse daily rainfall records",
+        paragraphs: [
+          "The Water Storage Calculator accepts daily rainfall records from an Excel workbook (.xlsx or .xls) or a CSV file. The date may be provided in a single Date, Datetime or Timestamp column, or as separate YEAR, MONTH and DAY columns. Select the rainfall series column that contains daily values in millimetres per day (mm/day), review the preview and validate the dates and values before applying the dataset.",
+          "The uploaded-data analysis summarises the record period, valid annual totals and mean annual rainfall. It also provides long-term mean monthly rainfall climatology, annual rainfall totals and a daily rainfall time series. The monthly climatology represents the mean of valid monthly rainfall totals for each calendar month across the available years. PNG downloads are available for the monthly climatology, annual totals and daily time-series charts."
+        ],
+        bullets: [
+          "Accepted formats: .xlsx, .xls and .csv; maximum file size: 10 MB.",
+          "The upload supports up to 50,000 daily records.",
+          "Check date completeness, duplicate dates, non-negative rainfall values, units and the selected rainfall series.",
+          "One uploaded dataset counts as one bulk analysis, regardless of its number of rows."
+        ]
+      },
+      {
+        heading: "Interpret the consecutive dry-day estimate",
+        paragraphs: [
+          "The calculator's consecutive dry-day (CDD) method classifies a day with rainfall below 1 mm/day as dry. An annual maximum is considered valid only when that year has at least 90% daily coverage, and at least 80% of years in the uploaded record must be valid before the nearest-rank 90th-percentile estimate is reported. Missing observations are not treated as dry days.",
+          "If the record does not meet the coverage requirements, the calculator does not invent a result; provide a verified dry-period value from an appropriate source or study. Review the record period and data gaps before using a dry-period estimate in a storage design."
+        ],
+        bullets: [
+          "The 90th percentile is the calculator's selected design statistic, not an ETCCDI requirement.",
+          "An unavailable estimate must not be interpreted as zero dry days.",
+          "Use a documented manual value when the uploaded record is insufficient."
+        ]
+      },
+      {
+        heading: "Understand the rainfall upload limits",
+        paragraphs: [
+          "Bulk Excel and CSV rainfall analysis has a dedicated usage quota. Free accounts can complete two successful bulk analyses in each rolling 24-hour period, while active Premium accounts have unlimited bulk analyses. A complete uploaded dataset counts as one analysis, irrespective of row count.",
+          "Single-point NASA POWER rainfall retrievals and manual single-point rainfall inputs do not consume the bulk-file quota. Invalid files are rejected before a quota reservation is made; the file-size and daily-record limits still apply."
+        ]
+      },
+      {
         heading: "Using gridded rainfall data responsibly",
         paragraphs: [
-          "Gridded climate products provide estimated rainfall values for grid cells and can be useful where gauge observations are limited. They are not identical to measurements from a local rain gauge. Grid resolution, missing data, terrain, distance from the selected point and the product's temporal coverage can influence the result.",
-          "When a calculator retrieves rainfall automatically, check the selected site, the returned grid location, units, record period and data source. Where possible, compare the result with quality-controlled local station data. Record the source and retrieval date so the estimate can be reviewed later."
+          "Gridded climate products provide estimated rainfall values for grid cells and can be useful where ground observations are limited. They are not identical to measurements from a local rain gauge. Grid resolution, missing data, terrain, distance from the selected point and the product's temporal coverage can influence the result.",
+          "When a calculator retrieves rainfall automatically, check the selected site, the returned grid location, units, record period and data source. Where possible, compare the result with quality-controlled local rain-gauge observations. Record the source and retrieval date so the estimate can be reviewed later."
         ]
       },
       {
@@ -277,6 +309,63 @@ export const learningArticles: LearningArticle[] = [
         "Useful outputs include minimum storage, overflow volume, number of shortage days and the longest period of unmet demand. Review more than one year and consider dry-year conditions rather than relying on a single average year.",
         "A simple water balance is a planning aid, not a complete hydrological or water-supply design. It does not establish source sustainability, water quality, structural adequacy or regulatory compliance. Final decisions require site-specific data, documented assumptions and appropriate professional review."
       ]}
+    ]
+  }
+  ,{
+    slug: "ahp-in-gis-pairwise-comparisons-and-priority-weights",
+    title: "AHP in GIS: Pairwise Comparisons, Priority Weights and Consistency",
+    category: "GIS & Mapping",
+    summary: "Learn how the Analytic Hierarchy Process turns documented pairwise judgments into normalized GIS criterion weights, and how to review consistency before a weighted overlay.",
+    readTime: "7 min read",
+    toolHref: "/tools/gis/ahp-calculator",
+    toolLabel: "Open the free AHP Calculator",
+    sections: [
+      {
+        heading: "What AHP contributes to a GIS analysis",
+        paragraphs: [
+          "The Analytic Hierarchy Process (AHP) is a structured way to express the relative importance of decision criteria. In a GIS suitability study, criteria might include slope, distance to roads, land cover or access to water. AHP helps derive a weight for each criterion from pairwise judgments; it does not choose appropriate criteria or validate the underlying spatial data.",
+          "Define the decision objective, each criterion and its measurement direction before comparing them. For example, decide whether higher or lower values represent greater suitability, and document why each criterion belongs in the analysis."
+        ]
+      },
+      {
+        heading: "Make pairwise comparisons with the Saaty scale",
+        paragraphs: [
+          "Compare each unique pair of criteria and state which one matters more with respect to the decision objective. The classic Saaty scale uses 1 for equal importance, 3 for moderate, 5 for strong, 7 for very strong and 9 for extreme importance; 2, 4, 6 and 8 express intermediate judgments. A value in one direction implies its reciprocal in the opposite direction.",
+          "For n criteria, the number of unique comparisons is n × (n − 1) / 2. Make judgments using the same objective and scale throughout. Record the rationale and evidence behind important comparisons instead of treating the scale as a measurement of certainty."
+        ],
+        bullets: [
+          "Compare criteria two at a time, always relative to the same objective.",
+          "Use reciprocal values so that a judgment of 5 in one direction becomes 1/5 in the reverse direction.",
+          "Avoid assigning importance from inconsistent definitions or different study objectives."
+        ]
+      },
+      {
+        heading: "Understand the priority vector and consistency ratio",
+        paragraphs: [
+          "The pairwise judgments form a reciprocal comparison matrix. A principal-eigenvector method estimates a priority for each criterion, and the priorities are normalized so that they sum to 1, or 100 percent. These weights describe relative importance within the specified set of criteria.",
+          "A consistency ratio (CR) checks how coherent the comparisons are with one another. A CR at or below 0.10 is a commonly used guideline, not proof that the criteria, data or judgments are scientifically appropriate. If the ratio is higher, review the comparisons that may conflict and document any revisions."
+        ]
+      },
+      {
+        heading: "Apply weights to standardized GIS layers",
+        paragraphs: [
+          "Before combining raster criteria, convert them to comparable suitability scales with consistent direction. Then a weighted linear combination can be written as Suitability Index = Σ(weight × standardized criterion value). Confirm that each raster uses the intended extent, resolution, alignment, NoData treatment and reclassification scheme.",
+          "The AHP weights alone do not reclassify rasters or produce a suitability map. Test how the output changes under plausible alternative judgments, review the map against local knowledge and independent evidence, and explain assumptions in the study report."
+        ],
+        bullets: [
+          "Standardize all criterion layers before applying weights.",
+          "Check whether larger standardized values consistently mean more suitable.",
+          "Keep the comparison rationale, data sources and processing choices with the analysis.",
+          "Review sensitivity to changes in criteria and pairwise judgments."
+        ]
+      },
+      {
+        heading: "Use the calculator and keep the workflow transparent",
+        paragraphs: [
+          "The YAJU AHP Criteria Weighting Calculator supports 2 to 15 criteria, calculates reciprocal comparisons and principal-eigenvector priorities, and reports λ max, the consistency index and the consistency ratio. Results can be exported as CSV or Excel, or printed to PDF for review and documentation.",
+          "The calculator is free to use. It returns criterion weights only; the analyst remains responsible for selecting suitable data, checking assumptions and carrying out the GIS overlay in appropriate software. For consequential planning or engineering decisions, obtain relevant expert review."
+        ]
+      }
     ]
   }
 ];

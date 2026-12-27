@@ -81,6 +81,42 @@ const toolSeoContent: Partial<Record<keyof typeof toolConfig, ToolSeo>> = {
       { href: "/tools/image/image-to-pdf", label: "Image to PDF" },
     ],
   },
+  "pdf-to-word": {
+    intro: "Turn a PDF into an editable Word document when you need to revise text, reuse a report or prepare a draft. Results depend on how the source PDF was created: text-based files usually convert more cleanly than scans or pages with complex layouts.",
+    steps: ["Choose a PDF file within the upload limit shown on this page.","Start the conversion and wait for the Word file to be prepared.","Download the result, then check headings, tables, page breaks and special characters in Word."],
+    faqs: [
+      { question: "Can I edit the converted document?", answer: "The output is intended to be editable in Word. Review the formatting and compare important text with the original PDF before using it." },
+      { question: "Will scanned PDFs convert accurately?", answer: "Scanned pages are images. Text recognition may be needed, and the result can require correction; handwriting and complex page layouts may not convert reliably." },
+    ],
+    related: [{"href":"/tools/pdf/word-to-pdf","label":"Word to PDF"},{"href":"/tools/pdf/pdf-to-excel","label":"PDF to Excel"},{"href":"/tools/pdf/pdf-to-powerpoint","label":"PDF to PowerPoint"}],
+  },
+  "pdf-to-excel": {
+    intro: "Extract tables and tabular data from a PDF into an editable spreadsheet. The result is most useful when the source has selectable text and clear table structure; scanned pages and irregular layouts can need manual cleanup.",
+    steps: ["Upload a PDF that contains the table or data you need.","Run the conversion and download the spreadsheet when it is ready.","Check columns, numbers, dates and totals against the source PDF before analysis."],
+    faqs: [
+      { question: "Can every PDF table be converted to Excel?", answer: "No. Results depend on how the PDF stores its text and how clearly its rows and columns are laid out. Scans may need text recognition and cleanup." },
+      { question: "Why should I check the spreadsheet after conversion?", answer: "Line breaks, merged cells, decimal separators and multi-page tables can change how values are placed. Validate important figures against the original." },
+    ],
+    related: [{"href":"/tools/pdf/pdf-to-word","label":"PDF to Word"},{"href":"/tools/pdf/pdf-to-powerpoint","label":"PDF to PowerPoint"},{"href":"/tools/pdf/merge-pdf","label":"Merge PDF"}],
+  },
+  "pdf-to-powerpoint": {
+    intro: "Convert PDF pages into PowerPoint slides when you need to present or rearrange material. A PDF page and a presentation slide use different layouts, so review text, images and spacing after conversion.",
+    steps: ["Select the PDF you want to turn into slides.","Start conversion and download the PowerPoint file when processing finishes.","Open the slides and check readability, page order and any content that needs editing."],
+    faqs: [
+      { question: "Will the converted slides be fully editable?", answer: "Editability depends on the source PDF and the conversion result. Check whether text and objects can be selected and edited in PowerPoint." },
+      { question: "Will one PDF page become one slide?", answer: "The conversion is designed to carry PDF pages into a presentation, but inspect the output to confirm slide order and layout." },
+    ],
+    related: [{"href":"/tools/pdf/pdf-to-word","label":"PDF to Word"},{"href":"/tools/pdf/pdf-to-excel","label":"PDF to Excel"},{"href":"/tools/pdf/merge-pdf","label":"Merge PDF"}],
+  },
+  "word-to-pdf": {
+    intro: "Save a Word document as a PDF for sharing or printing while preserving a consistent page layout. Check the document in Word first, especially fonts, page breaks, tables and images, because the PDF reflects the file’s current layout.",
+    steps: ["Choose a supported DOC or DOCX document within the on-page file limit.","Start the conversion and wait for the PDF to be prepared.","Open the PDF and check page order, fonts, links and images before sharing it."],
+    faqs: [
+      { question: "Which Word file types can I convert?", answer: "This page accepts DOC and DOCX files, subject to the upload limits shown in the tool." },
+      { question: "Why does the PDF layout look different?", answer: "Missing fonts, page settings or unsupported document features can affect layout. Review the Word file and the exported PDF before sending it." },
+    ],
+    related: [{"href":"/tools/pdf/pdf-to-word","label":"PDF to Word"},{"href":"/tools/pdf/merge-pdf","label":"Merge PDF"},{"href":"/tools/pdf/compress-pdf","label":"Compress PDF"}],
+  },
   "image-to-pdf": {
     intro:
       "Convert JPG and PNG images to one PDF online. Add several images, arrange them in the right order and create a single PDF for forms, receipts, notes or scanned documents.",

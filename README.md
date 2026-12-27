@@ -1,35 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# YAJU Tools
 
-## Getting Started
+Online utilities for documents, GIS, fieldwork, and water-related calculations.
 
-First, run the development server:
+YAJU Tools brings practical browser-based workflows together for students, technicians, and professionals. Explore the live application at [yaju-tools.com](https://yaju-tools.com).
+
+## Main areas
+
+- **Documents:** PDF conversion and management workflows.
+- **GIS and fieldwork:** Coordinate conversion, CRS/EPSG lookup, distance and area, bearing and azimuth.
+- **Water:** Water storage and tank sizing estimates.
+- **Hydrology:** Rainfall-related and hydrology modules may be present in the current codebase; verify their status and available features in the application before documenting them as released.
+
+Availability and capabilities of each tool should be verified on the live site before use. Validate technical calculations against accepted reference procedures before relying on them for engineering decisions.
+
+## Technology
+
+The supplied `package.json` lists Next.js, React, TypeScript, Tailwind CSS, Supabase, Leaflet, Proj4, and document-processing libraries.
+
+## Local development
+
+Prerequisites: Node.js and npm compatible with the versions used by this repository. Check the requirements of the installed Next.js and Supabase dependencies.
 
 ```bash
-npm# or
-yarn dev
-# or
+npm ci
 npm run dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Scripts currently configured in `package.json` include:
 
-## Learn More
+```bash
+npm run lint
+npm run test:hydrology
+npm run test:gis
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+The `build` script runs selected hydrology and GIS tests and ESLint checks before `next build`. Do not infer that all source files are linted by the build script.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configuration and security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Refer to `.env.example` for the expected configuration keys, if available.
 
-## Deploy on Vercel
+Keep `.env.local`, API tokens, service-role keys, secrets, and payment credentials out of Git.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Validate file uploads and user inputs; check authentication, authorization, and database access rules in server routes before release.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Test changes in a development branch before production deployment.
+
+## Project notes
+
+See the `docs/` directory for implementation notes, roadmap, UI guidance, and deployment information. Some documents may describe planned rather than released work.

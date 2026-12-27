@@ -228,6 +228,15 @@ export default function QRCodeGenerator() {
             <p className="mt-3 text-xs text-gray-500">Files are generated in your browser. Content is not uploaded.</p>
           </section>
         </div>
+        <section className="mx-auto mt-12 max-w-4xl border-t border-gray-200 pt-10 text-gray-700">
+          <h2 className="text-2xl font-bold text-gray-950">How to make a QR code</h2>
+          <p className="mt-4 leading-7">Create a QR code for information that a phone camera can read, such as a website link, plain text, email address, phone number or Wi-Fi connection. The payload can contain up to 2,500 characters.</p>
+          <ol className="mt-5 list-decimal space-y-2 pl-5 leading-7"><li>Choose the data type and enter the link or details you want to encode.</li><li>Set the size and colors. If you add a logo, keep it small and preserve clear contrast.</li><li>Scan the preview with a phone before sharing or printing it, then download PNG or SVG.</li></ol>
+          <h2 className="mt-10 text-xl font-bold text-gray-950">Make codes that scan reliably</h2>
+          <p className="mt-3 leading-7">Keep strong contrast, leave the clear border around the code, and test the downloaded file at its intended size. A large logo, low contrast, very dense content or a small print can make scanning harder. Wi-Fi QR codes include the network details encoded in the image, so share them only with people you intend to give access.</p>
+          <h2 className="mt-10 text-2xl font-bold text-gray-950">Frequently asked questions</h2>
+          <div className="mt-5 divide-y divide-gray-200 border-y border-gray-200"><div className="py-5"><h3 className="font-semibold text-gray-950">What can I put in a QR code?</h3><p className="mt-2 leading-7">This generator supports website links, plain text, email addresses, phone numbers and Wi-Fi details, up to the stated 2,500-character limit.</p></div><div className="py-5"><h3 className="font-semibold text-gray-950">Which download should I choose?</h3><p className="mt-2 leading-7">PNG is convenient for documents and images. SVG can be resized for print or design work without becoming pixelated; check that your software accepts SVG.</p></div></div>
+        </section>
       </div>
     </main>
   );
