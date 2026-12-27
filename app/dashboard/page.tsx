@@ -368,7 +368,7 @@ export default async function DashboardPage() {
 
             <div className="flex items-center gap-3">
               <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-600">
-                {totalConversions} total
+                {totalActivities} total
               </span>
 
               <Link
