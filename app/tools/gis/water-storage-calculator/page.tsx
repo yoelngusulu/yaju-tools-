@@ -102,7 +102,7 @@ export default function WaterStorageCalculatorPage() {
   const [coordinateZ, setCoordinateZ] = useState("");
   const [coordinateError, setCoordinateError] = useState<string | null>(null);
   const [catchmentPolygon, setCatchmentPolygon] = useState<GeographicPoint[]>([]);
-  const [catchmentArea, setCatchmentArea] = useState("100");
+  const [catchmentArea, setCatchmentArea] = useState("");
   const [catchmentAreaSource, setCatchmentAreaSource] = useState<"manual" | "map">("manual");
 
   const [rainfall, setRainfall] = useState("");
@@ -211,6 +211,11 @@ export default function WaterStorageCalculatorPage() {
       const value = (input: string, label: string) => parseFiniteInput(input, label);
 
       if (mode === "rainwater") {
+        if (!catchmentArea.trim()) {
+          return {
+            message: "Enter the catchment area (m²), or draw its boundary on the map.",
+          };
+        }
         if (!rainfall.trim()) {
           return {
             message: "Select a site on the map to retrieve rainfall, or enter annual rainfall manually.",
@@ -743,7 +748,7 @@ export default function WaterStorageCalculatorPage() {
                   <strong>Uploaded rainfall dataset active:</strong> {uploadedRainfallFile}. Uploaded annual rainfall and daily CDD analysis are used in the storage calculation.
                 </p>
               )}
-              {mode === "rainwater" && uploadedRainfallAnalysis && (
+              {mode === "rainwater" && uploadedRainfallAnalysis && catchmentArea.trim() && (
                 <DailyRainwaterSimulation
                   records={uploadedRainfallAnalysis.records}
                   catchmentAreaM2={Number(catchmentArea)}
