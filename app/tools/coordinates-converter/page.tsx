@@ -5,6 +5,8 @@ import ToolLearningContent from "@/components/ToolLearningContent";
 import { ArrowLeft } from "lucide-react";
 import proj4 from "proj4";
 import { stripZoneSuffix } from "@/lib/gis/utmZone";
+import { addNorthArrowAndScale } from "@/lib/geo/mapControls";
+import MyLocationButton from "@/components/MyLocationButton";
 import {
   useEffect,
   useMemo,
@@ -1163,9 +1165,9 @@ function MapPreview({
 }) {
   const containerRef =
     useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<any>(null);
-  const markerLayerRef = useRef<any>(null);
-  const leafletRef = useRef<any>(null);
+  const mapRef = useRef<import("leaflet").Map | null>(null);
+  const markerLayerRef = useRef<import("leaflet").LayerGroup | null>(null);
+  const leafletRef = useRef<typeof import("leaflet") | null>(null);
 
   const [isMapReady, setIsMapReady] =
     useState(false);
@@ -1202,6 +1204,7 @@ function MapPreview({
           }
         ).addTo(map);
 
+        addNorthArrowAndScale(L, map);
         markerLayerRef.current =
           L.layerGroup().addTo(map);
         mapRef.current = map;
@@ -2479,6 +2482,17 @@ export default function CoordinatesConverterPage() {
           {(mode === "dd-to-dms" ||
             mode === "dd-to-utm") && (
             <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="md:col-span-2">
+                <MyLocationButton
+                label="Use my location"
+                onLocation={(latitude, longitude) => {
+                  setLat(String(Math.abs(latitude)));
+                  setLatDirection(latitude < 0 ? "S" : "N");
+                  setLng(String(Math.abs(longitude)));
+                  setLngDirection(longitude < 0 ? "W" : "E");
+                }}
+              />
+              </div>
               <div className="grid gap-3 sm:grid-cols-[1fr_96px]">
                 <Field
                   label="Latitude"

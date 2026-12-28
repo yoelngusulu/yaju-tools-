@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import proj4 from "proj4";
+import MyLocationButton from "@/components/MyLocationButton";
 import { ArrowLeft, Clipboard, Compass, Download, RefreshCw, Upload } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { useMemo, useState } from "react";
@@ -546,6 +547,21 @@ export default function BearingAzimuthCalculatorPage() {
                 <span className="text-sm font-semibold text-gray-800">Coordinates</span>
                 <textarea value={coordinateText} onChange={(event) => setCoordinateText(event.target.value)} rows={9} spellCheck={false} placeholder={activeFormat.placeholder} className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-3 font-mono text-sm outline-none focus:border-blue-500" />
               </label>
+
+              <MyLocationButton
+                label="Add my location"
+                onLocation={(latitude, longitude) => {
+                  const line = `${latitude}, ${longitude}`;
+                  if (format === "decimal") {
+                    setCoordinateText((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
+                  } else if (!coordinateText.trim()) {
+                    setFormat("decimal");
+                    setCoordinateText(line);
+                  } else {
+                    window.alert("Switch the input type to Decimal, or clear the coordinates, then try again.");
+                  }
+                }}
+              />
 
               <button type="button" onClick={() => { setCoordinateText(""); setFileMessage(null); setFileError(null); }} className="inline-flex items-center gap-2 rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-200">
                 <RefreshCw size={16} />
