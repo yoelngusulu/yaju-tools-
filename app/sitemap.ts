@@ -35,6 +35,7 @@ const routes: SitemapRoute[] = [
   { path: "/tools/image/image-to-pdf", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn", changeFrequency: "weekly", priority: 0.85 },
   { path: "/learn/examples", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/learn/how-to-convert-arc-1960-utm-to-wgs-84-in-tanzania", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn/coordinate-systems-and-coordinate-conversion", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn/measuring-distance-and-area-in-gis", changeFrequency: "monthly", priority: 0.8 },
   { path: "/learn/water-storage-sizing-rainwater-and-borehole", changeFrequency: "monthly", priority: 0.8 },

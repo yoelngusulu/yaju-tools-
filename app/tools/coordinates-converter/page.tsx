@@ -4,6 +4,7 @@ import Link from "next/link";
 import ToolLearningContent from "@/components/ToolLearningContent";
 import { ArrowLeft } from "lucide-react";
 import proj4 from "proj4";
+import { stripZoneSuffix } from "@/lib/gis/utmZone";
 import { addNorthArrowAndScale } from "@/lib/geo/mapControls";
 import MyLocationButton from "@/components/MyLocationButton";
 import {
@@ -341,7 +342,7 @@ function zoneFromLongitude(longitude: number) {
 }
 
 function normalizeZone(value: unknown, fallback = 37) {
-  const parsed = parseNumber(value);
+  const parsed = parseNumber(stripZoneSuffix(value));
   const fallbackZone =
     fallback >= 1 && fallback <= 60
       ? Math.round(fallback)
@@ -2187,11 +2188,22 @@ export default function CoordinatesConverterPage() {
         <section className="mt-8 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
           <div>
             <h1 className="mt-2 text-3xl font-bold text-gray-900">
-              Coordinates Converter
+              Coordinate Converter: UTM, Lat/Long and DMS
             </h1>
 
             <p className="mt-3 max-w-3xl text-gray-600">
               Convert coordinates between Decimal Degrees, DMS and UTM. Preview valid results on OpenStreetMap and export CSV/Excel bulk conversions with your original columns preserved.
+            </p>
+
+            <p className="mt-3 max-w-3xl text-gray-600">
+              Use it as a UTM to lat/long converter in Tanzania, to convert Arc 1960 to WGS 84, or as a
+              bulk UTM converter for Zone 36S and 37S data.{" "}
+              <Link
+                href="/learn/how-to-convert-arc-1960-utm-to-wgs-84-in-tanzania"
+                className="font-semibold text-blue-600 underline"
+              >
+                How to convert Arc 1960 UTM to WGS 84 in Tanzania
+              </Link>
             </p>
           </div>
 
